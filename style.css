@@ -1,0 +1,97 @@
+/* ========== General Page Styles ========== */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: black;
+  color: aqua;
+  font-family: "Arial", sans-serif;
+  flex-direction: column;
+}
+
+/* ========== Clock Circle ========== */
+.analog-clock {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  border: 10px solid aqua;
+  border-radius: 50%;
+  box-shadow: 0 0 20px aqua, 0 0 60px aqua inset;
+}
+
+/* ========== Numbers 1 to 12 ========== */
+.number {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  color: aqua;
+  font-size: 22px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Rotation formula for clock numbers */
+  transform: rotate(calc(30deg * var(--i)))
+             translateY(-125px)
+             rotate(calc(-30deg * var(--i)));
+
+  text-shadow: 0 0 8px aqua;
+}
+
+/* ========== Hands (Hour, Minute, Second) ========== */
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom;
+  transform: translateX(-50%) rotate(0deg);
+  border-radius: 8px;
+}
+
+.hand.hour {
+  width: 8px;
+  height: 70px;
+  background: aqua;
+}
+
+.hand.minute {
+  width: 6px;
+  height: 100px;
+  background: aqua;
+}
+
+.hand.second {
+  width: 3px;
+  height: 120px;
+  background: red;
+}
+
+/* ========== Center Dot ========== */
+.center-dot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px aqua;
+}
+
+/* ========== Digital Time Below Clock ========== */
+#digital {
+  margin-top: 30px;
+  font-size: 36px;
+  color: aqua;
+  text-shadow: 0 0 8px aqua;
+}
+.digital-clock {
+  margin-top: 30px;
+  font-size: 3rem;
+  color: cyan;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
